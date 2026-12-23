@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h1>Disease Prediction System</h1>
+<p class="subtitle">Select your symptoms to get a prediction.</p>
+
+<div class="container">
+    <div class="layout-grid">
+        <div class="panel">
+            <h2>Search Symptoms</h2>
+            <input 
+                type="text" 
+                id="symptom-search"
+                placeholder="Search symptoms..."
+            >
+
+            <div id="symptom-results">
+                {% for symptom in symptoms %}
+                <label class="symptom-item">
+                    <input type="checkbox" value="{{ symptom }}">
+                    <span>{{ symptom.replace('_', ' ').title() }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div id="suggested-section" class="suggested-section">
+                <h3>Suggested Symptoms</h3>
+                <div id="suggested-symptoms" class="chip-container"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="selected-header">
+                <h2>Selected (<span id="selected-count">0</span>/3 min)</h2>
+                <button type="button" id="clear-button" class="clear-btn">Clear All</button>
+            </div>
+
+            <div id="selected-symptoms" class="chip-container"></div>
+
+            <button id="predict-button">Predict Disease</button>
+            <div id="prediction-result"></div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
